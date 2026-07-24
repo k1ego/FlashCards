@@ -85,12 +85,15 @@ docker compose -f docker-compose.hub.yml up -d
 Docker сам скачает образы с Docker Hub — устанавливать Python, Node.js или клонировать
 репозиторий не требуется, нужен только Docker.
 
+Образы мультиархитектурные (amd64 + arm64) — работают что на Intel/AMD (Windows/Linux), что
+на Apple Silicon.
+
 Чтобы обновить образы на Docker Hub после изменений в коде (с компьютера, где есть исходники):
 
 ```bash
 docker login
-docker compose build backend frontend
-docker compose push backend frontend
+docker buildx build --platform linux/amd64,linux/arm64 -t k1ego/artem:backend --push ./backend
+docker buildx build --platform linux/amd64,linux/arm64 -t k1ego/artem:frontend --push ./frontend
 ```
 
 ## Готовые колоды для изучения языков
